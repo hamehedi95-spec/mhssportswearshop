@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MHS SPORTS | Bangladesh Representative Network &amp; Custom Teamwear</title>
+  <!-- Google Fonts: Barlow Condensed, Inter, Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & RESET
+       ============================================================ */
+    :root {
+      --bg-black: #0a0a0a;
+      --bg-dark-card: #0e0e0e;
+      --bg-dark-elevated: #151515;
+      --border-dark: #1d1d1d;
+      --border-sub: #181818;
+      --lime: #c8ff29;
+      --lime-hover: #b6f016;
+      --surface-light: #f6f7f9;
+      --white: #ffffff;
+      --text-dark: #0a0a0a;
+      --text-muted-light: #a3a3a3;
+      --text-muted-dark: #52525b;
+      --border-light: #e4e4e7;
+      --whatsapp: #25d366;
+      --radius-card: 18px;
+      --radius-pill: 9999px;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-bn: 'Hind Siliguri', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--surface-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bn {
+      font-family: var(--font-bn);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       1. TWO-TIER STICKY DARK HEADER
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-black);
+      color: var(--white);
+    }
+
+    .header-top {
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: italic;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    /* Center Nav */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f4f4f5;
+      transition: color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--lime);
+    }
+
+    .nav-link.sale-link {
+      color: var(--lime);
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 0;
+      min-width: 190px;
+      background: #121212;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      z-index: 120;
+    }
+
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown.open .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #e4e4e7;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown-item:hover {
+      background: #1f1f1f;
+      color: var(--lime);
+    }
+
+    /* Custom Order Pill Button */
+    .btn-lime-pill {
+      background-color: var(--lime);
+      color: var(--bg-black);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-lime-pill:hover {
+      background-color: var(--lime-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Header Right */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-search-wrap {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #525252;
+      padding-bottom: 5px;
+      width: 175px;
+      transition: border-color 0.2s;
+    }
+
+    .nav-search-wrap:focus-within {
+      border-color: var(--lime);
+    }
+
+    .nav-search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--white);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .nav-search-input::placeholder {
+      color: #8a8a8a;
+    }
+
+    .icon-btn {
+      position: relative;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 10px;
+      transition: color 0.18s, background 0.18s;
+    }
+
+    .icon-btn:hover {
+      color: var(--lime);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .icon-badge {
+      position: absolute;
+      top: 0;
+      right: -2px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--bg-black);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      color: var(--white);
+      padding: 6px;
+    }
+
+    /* Second Row Sub-Nav */
+    .header-sub {
+      border-bottom: 1px solid var(--border-sub);
+      background: var(--bg-black);
+    }
+
+    .header-sub-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      height: 44px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .header-sub-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sub-label {
+      font-size: 12.5px;
+      color: #8a8a8a;
+      white-space: nowrap;
+    }
+
+    .sub-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      transition: color 0.18s;
+    }
+
+    .sub-link:hover {
+      color: var(--lime);
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav-drawer {
+      display: none;
+      background: #0f0f0f;
+      border-bottom: 1px solid var(--border-dark);
+      padding: 16px 20px 22px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       2. HERO SECTION (DEEP MATTE BLACK)
+       ============================================================ */
+    .hero {
+      background-color: var(--bg-black);
+      color: var(--white);
+      padding: 68px 0 82px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--lime);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: italic;
+      font-size: clamp(54px, 8vw, 84px);
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle-main {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-line-en {
+      font-size: 16px;
+      color: #f4f4f5;
+      font-weight: 400;
+    }
+
+    .hero-line-bn-gray {
+      font-size: 15.5px;
+      color: #a3a3a3;
+    }
+
+    .hero-line-bn-lime {
+      font-size: 15px;
+      color: var(--lime);
+      font-weight: 500;
+    }
+
+    .hero-apply-link {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--lime);
+      border-bottom: 1.5px solid var(--lime);
+      padding-bottom: 2px;
+      margin-bottom: 28px;
+      transition: opacity 0.18s;
+    }
+
+    .hero-apply-link:hover {
+      opacity: 0.85;
+    }
+
+    /* Hero Search Row */
+    .hero-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 680px;
+      flex-wrap: wrap;
+    }
+
+    .hero-search-box {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border-radius: var(--radius-pill);
+      padding: 0 22px;
+      height: 54px;
+    }
+
+    .hero-search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14.5px;
+      color: var(--text-dark);
+      background: transparent;
+    }
+
+    .hero-search-box input::placeholder {
+      color: #8a8a8a;
+    }
+
+    .hero-find-btn {
+      height: 54px;
+      padding: 0 28px;
+      border-radius: var(--radius-pill);
+      background: var(--lime);
+      color: var(--bg-black);
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: background 0.18s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .hero-find-btn:hover {
+      background: var(--lime-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       3. 4-CARD DARK STATS BAR
+       ============================================================ */
+    .stats-section {
+      background: var(--surface-light);
+      padding: 40px 0 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-dark-card);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      color: var(--white);
+      border: 1px solid #1b1b1b;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(200, 255, 41, 0.45);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1;
+      color: var(--lime);
+      margin-bottom: 10px;
+    }
+
+    .stat-label-en {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .stat-label-bn {
+      font-size: 13px;
+      color: #a3a3a3;
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       SHARED SECTION HEADERS
+       ============================================================ */
+    .section-light {
+      background: var(--surface-light);
+      padding: 64px 0;
+    }
+
+    .section-white {
+      background: var(--white);
+      padding: 72px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-dark {
+      background: var(--bg-black);
+      color: var(--white);
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow-dark {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #4d7c0f;
+      margin-bottom: 6px;
+    }
+
+    .eyebrow-lime {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(32px, 4.5vw, 46px);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--text-muted-dark);
+      max-width: 480px;
+    }
+
+    /* ============================================================
+       4. REPRESENTATIVE DIRECTORY
+       ============================================================ */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--white);
+      color: #27272a;
+      border: 1px solid var(--border-light);
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--bg-black);
+    }
+
+    .filter-pill.active {
+      background: var(--bg-black);
+      color: var(--lime);
+      border-color: var(--bg-black);
+    }
+
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .rep-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rep-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(10, 10, 10, 0.08);
+      border-color: #d4d4d8;
+    }
+
+    .rep-card.hq-card {
+      background: var(--bg-dark-card);
+      color: var(--white);
+      border: 1.5px solid var(--lime);
+    }
+
+    .rep-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rep-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .rep-badge.hq {
+      background: var(--lime);
+      color: var(--bg-black);
+    }
+
+    .rep-badge.div {
+      background: #f4f4f5;
+      color: #18181b;
+    }
+
+    .rep-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-top: 10px;
+    }
+
+    .rep-role {
+      font-size: 12.5px;
+      color: #71717a;
+      margin-top: 3px;
+    }
+
+    .hq-card .rep-role {
+      color: #a3a3a3;
+    }
+
+    .rep-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #3f3f46;
+    }
+
+    .hq-card .rep-meta {
+      color: #d4d4d8;
+    }
+
+    .rep-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .rep-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .hq-card .rep-actions {
+      border-top-color: #262626;
+    }
+
+    .btn-call {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      background: #f4f4f5;
+      color: var(--bg-black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-call:hover {
+      background: #e4e4e7;
+    }
+
+    .hq-card .btn-call {
+      background: #1f1f1f;
+      color: var(--white);
+    }
+
+    .hq-card .btn-call:hover {
+      background: #2e2e2e;
+    }
+
+    .btn-wa {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      background: var(--lime);
+      color: var(--bg-black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-wa:hover {
+      background: var(--lime-hover);
+    }
+
+    .empty-box {
+      background: var(--white);
+      border: 1px dashed #d4d4d8;
+      border-radius: var(--radius-card);
+      padding: 44px 24px;
+      text-align: center;
+      display: none;
+    }
+
+    .empty-box.show {
+      display: block;
+    }
+
+    /* ============================================================
+       5. SHOP & TEAMWEAR CATALOG
+       ============================================================ */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(10, 10, 10, 0.08);
+    }
+
+    .product-visual {
+      position: relative;
+      height: 210px;
+      background: var(--surface-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tag-lime {
+      background: var(--lime);
+      color: var(--bg-black);
+    }
+
+    .tag-dark {
+      background: var(--bg-black);
+      color: var(--white);
+    }
+
+    .product-actions-float {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .float-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      color: var(--bg-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .float-circle-btn:hover,
+    .float-circle-btn.wish-active {
+      background: var(--bg-black);
+      color: var(--lime);
+      border-color: var(--bg-black);
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717a;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 21px;
+      line-height: 1.15;
+      color: var(--bg-black);
+      margin-top: 3px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid #f4f4f5;
+    }
+
+    .price-retail {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--bg-black);
+    }
+
+    .price-bulk {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #52525b;
+      text-align: right;
+    }
+
+    .price-bulk strong {
+      color: #0a0a0a;
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-black);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.16s, color 0.16s;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--lime);
+      color: var(--bg-black);
+    }
+
+    /* ============================================================
+       6. FOR TEAMS & COMPANIES (DARK)
+       ============================================================ */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .team-card {
+      background: var(--bg-dark-card);
+      border: 1px solid #222222;
+      border-radius: var(--radius-card);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .team-card:hover {
+      border-color: var(--lime);
+      transform: translateY(-4px);
+    }
+
+    .team-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(200, 255, 41, 0.12);
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .team-card h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .team-card p {
+      font-size: 13.5px;
+      color: #a3a3a3;
+      line-height: 1.55;
+    }
+
+    .team-perks {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #e4e4e7;
+    }
+
+    .team-perks li::before {
+      content: "✓ ";
+      color: var(--lime);
+      font-weight: 800;
+    }
+
+    /* ============================================================
+       8. DARK FOOTER
+       ============================================================ */
+    .site-footer {
+      background: var(--bg-black);
+      color: #a3a3a3;
+      border-top: 1px solid var(--border-dark);
+      padding: 60px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+    }
+
+    .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #737373;
+    }
+
+    /* ============================================================
+       MODALS, DRAWERS, FLOATING WHATSAPP & TOAST
+       ============================================================ */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 28px;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f4f4f5;
+      color: var(--bg-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .close-btn:hover {
+      background: var(--bg-black);
+      color: var(--lime);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #3f3f46;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #d4d4d8;
+      background: #fafafa;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--bg-black);
+      background: var(--white);
+    }
+
+    .estimate-box {
+      background: var(--bg-black);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .estimate-total {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--lime);
+      line-height: 1;
+    }
+
+    /* Slide-over Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 210;
+      display: none;
+    }
+
+    .drawer-overlay.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      background: var(--white);
+      z-index: 220;
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface-light);
+    }
+
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--white);
+    }
+
+    .cart-item {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #f4f4f5;
+      font-weight: 800;
+      color: var(--bg-black);
+    }
+
+    /* Size Buttons */
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .size-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #d4d4d8;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fafafa;
+    }
+
+    .size-btn.active {
+      background: var(--bg-black);
+      color: var(--lime);
+      border-color: var(--bg-black);
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+      z-index: 150;
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--bg-black);
+      color: var(--white);
+      border: 1px solid var(--lime);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ============================================================
+       SMALL TEXT & CONTROLS (sizes are raised on small screens below)
+       ============================================================ */
+    .empty-text { font-size: 14px; color: #52525b; margin-bottom: 18px; }
+    .teams-intro { font-size: 14px; color: #a3a3a3; max-width: 460px; }
+    .footer-about { font-size: 13.5px; line-height: 1.65; max-width: 340px; }
+    .estimate-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #a3a3a3; }
+    .estimate-unit { font-size: 13px; color: #e4e4e7; margin-top: 2px; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cart-subtotal-label { font-size: 14px; font-weight: 600; color: #52525b; }
+    .drawer-empty { font-size: 14px; color: #71717a; text-align: center; margin-top: 40px; }
+    .cart-item-name { font-size: 14px; font-weight: 700; }
+    .cart-item-name.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-meta { font-size: 12px; color: #52525b; }
+    .cart-item-qty { font-size: 13px; font-weight: 700; }
+    .cart-item-price { font-size: 12.5px; font-weight: 700; }
+    .remove-btn { font-size: 18px; color: #71717a; }
+    .btn-lime-pill.btn-move { font-size: 11.5px; padding: 5px 12px; margin-top: 6px; }
+    .qv-bulk { font-size: 13px; color: #52525b; }
+    .qv-size-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #52525b; margin-top: 12px; }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       Desktop is 1081px and up; everything below applies under that.
+       ============================================================ */
+    @media (max-width: 1080px) {
+      html {
+        scroll-padding-top: 71px;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      /* Media never exceeds its container */
+      img, svg, video {
+        max-width: 100%;
+        height: auto;
+      }
+      iframe, embed, object {
+        max-width: 100%;
+      }
+
+      /* Layout */
+      .main-nav, .nav-search-wrap {
+        display: none;
+      }
+      .product-grid, .teams-grid, .rep-grid, .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* Menu: opens over the page instead of pushing it down */
+      .site-header {
+        z-index: 160;
+      }
+      .header-right {
+        gap: 8px;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mobile-nav-drawer {
+        position: absolute;
+        top: 71px;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        max-height: calc(100vh - 71px);
+        max-height: calc(100dvh - 71px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      }
+      .mobile-nav-drawer.open {
+        display: flex;
+      }
+      .mobile-nav-drawer .form-control {
+        flex-shrink: 0;
+      }
+      .mobile-nav-links {
+        gap: 0;
+      }
+      .mobile-nav-links .nav-link {
+        min-height: 44px;
+      }
+      .mobile-nav-links .btn-lime-pill {
+        margin-top: 8px;
+      }
+      .mobile-nav-teams {
+        display: none;
+        flex-direction: column;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #262626;
+      }
+
+      /* Closed side panels are removed rather than parked off-screen */
+      .drawer {
+        visibility: hidden;
+        transition: transform 0.28s ease, visibility 0.28s;
+      }
+      .drawer.open {
+        visibility: visible;
+      }
+      .drawer-body, .modal {
+        overscroll-behavior: contain;
+      }
+      .modal {
+        max-height: 92dvh;
+      }
+
+      /* Readable text: 16px for anything read as copy or typed into */
+      .nav-link, .sub-link, .sub-label,
+      .hero-eyebrow, .hero-line-bn-gray, .hero-line-bn-lime, .hero-apply-link,
+      .hero-search-box input, .hero-find-btn, .btn-lime-pill,
+      .stat-label-en, .stat-label-bn,
+      .section-desc, .teams-intro, .empty-text,
+      .filter-pill, .rep-role, .rep-meta, .btn-call, .btn-wa,
+      .price-bulk, .btn-add-cart,
+      .team-card p, .team-perks,
+      .footer-about, .footer-links, .footer-bottom,
+      .form-control, .estimate-unit, .size-btn, .qty-btn,
+      .cart-subtotal-label, .drawer-empty, .cart-item-name, .cart-item-meta,
+      .cart-item-qty, .cart-item-price, .btn-lime-pill.btn-move, .qv-bulk, .toast {
+        font-size: 16px;
+      }
+
+      /* Short uppercase labels and badges */
+      .eyebrow-dark, .eyebrow-lime, .form-group label, .estimate-label, .qv-size-label {
+        font-size: 14px;
+      }
+      .rep-badge, .product-cat, .product-tag {
+        font-size: 13px;
+      }
+      .icon-badge {
+        font-size: 12px;
+      }
+
+      /* Tap targets: at least 44 x 44px */
+      .icon-btn, .mobile-menu-btn, .close-btn, .float-circle-btn, .qty-btn, .remove-btn {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+      }
+      .btn-lime-pill, .btn-call, .btn-wa, .btn-add-cart, .filter-pill, .form-control, .size-btn {
+        min-height: 44px;
+      }
+      .size-btn, .filter-pill {
+        min-width: 44px;
+      }
+      .sub-link, .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
+        flex-shrink: 0;
+      }
+      .footer-links {
+        gap: 2px;
+      }
+      .hero-search-box input {
+        height: 100%;
+        text-overflow: ellipsis;
+      }
+      .hero-apply-link {
+        min-height: 44px;
+        padding: 10px 0;
+        margin-bottom: 18px;
+        text-align: left;
+        border-bottom: none;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 4px;
+      }
+
+      /* Room for the floating WhatsApp button */
+      .site-footer {
+        padding-bottom: 96px;
+      }
+      .toast-wrap {
+        left: 16px;
+        right: 92px;
+        align-items: flex-start;
+      }
+    }
+
+    /* Phones (upright or sideways) and narrow tablets: the second nav row moves into the menu */
+    @media (max-width: 880px), (max-width: 1080px) and (max-height: 500px) {
+      .header-sub {
+        display: none;
+      }
+      .mobile-nav-teams {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rep-grid, .product-grid, .teams-grid, .footer-grid, .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .form-grid {
+        gap: 0;
+      }
+      .hero {
+        padding: 48px 0 60px;
+      }
+      .hero-search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-search-box {
+        flex: none;
+        min-width: 0;
+      }
+      .hero-find-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        gap: 12px;
+      }
+      .stat-card, .modal {
+        padding: 20px;
+      }
+      .modal-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== 1. TWO-TIER STICKY DARK HEADER ======================== -->
+  <header class="site-header">
+    <!-- Top Tier -->
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <!-- Brand Mark -->
+        <a href="#top" class="brand-logo" aria-label="MHS SPORTS Home">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+            <path d="M24 3L8 34H15L27 11L24 3Z" fill="#ffffff" />
+            <path d="M29 13L18 34H24L32 19L29 13Z" fill="#ffffff" />
+            <path d="M33 23L27 34H33L36 28L33 23Z" fill="#c8ff29" />
+          </svg>
+          <span class="brand-logo-text">MHS SPORTS</span>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#catalog" class="nav-link" onclick="filterProducts('Men')">Men</a>
+          <a href="#catalog" class="nav-link" onclick="filterProducts('Women')">Women</a>
+          <a href="#catalog" class="nav-link" onclick="filterProducts('Kids')">Kids</a>
+
+          <div class="nav-dropdown" id="teamwearDropdown">
+            <button type="button" class="nav-link" onclick="document.getElementById('teamwearDropdown').classList.toggle('open')">
+              Teamwear
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#catalog" class="dropdown-item" onclick="filterProducts('Teamwear'); closeDropdown()">Football Kits</a>
+              <a href="#catalog" class="dropdown-item" onclick="filterProducts('Teamwear'); closeDropdown()">Cricket Jerseys</a>
+              <a href="#catalog" class="dropdown-item" onclick="filterProducts('Teamwear'); closeDropdown()">Badminton Polos</a>
+              <a href="#catalog" class="dropdown-item" onclick="filterProducts('Teamwear'); closeDropdown()">Esports Jerseys</a>
+              <a href="#teams" class="dropdown-item" onclick="closeDropdown()">Corporate Teamwear</a>
+            </div>
+          </div>
+
+          <a href="#catalog" class="nav-link" onclick="filterProducts('New')">New</a>
+          <a href="#catalog" class="nav-link sale-link" onclick="filterProducts('Sale')">Sale</a>
+          <button type="button" class="btn-lime-pill" onclick="openCustomOrderModal('Team Uniforms')">Custom order</button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="header-right">
+          <div class="nav-search-wrap">
+            <input type="text" id="navSearchInput" class="nav-search-input" placeholder="Search MHS SPORTS" aria-label="Search products" />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4d4d8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+
+          <button type="button" class="icon-btn" onclick="openWishlistDrawer()" aria-label="Open Wishlist">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="icon-badge" id="wishlistBadge">0</span>
+          </button>
+
+          <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open Shopping Bag">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="icon-badge" id="cartBadge">0</span>
+          </button>
+
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+      <input type="text" id="mobileSearchInput" class="form-control" placeholder="Search MHS SPORTS products..." aria-label="Search products" enterkeyhint="search" />
+      <div class="mobile-nav-links">
+        <a href="#catalog" class="nav-link" onclick="filterProducts('Men'); toggleMobileMenu()">Men</a>
+        <a href="#catalog" class="nav-link" onclick="filterProducts('Women'); toggleMobileMenu()">Women</a>
+        <a href="#catalog" class="nav-link" onclick="filterProducts('Kids'); toggleMobileMenu()">Kids</a>
+        <a href="#catalog" class="nav-link" onclick="filterProducts('Teamwear'); toggleMobileMenu()">Teamwear</a>
+        <a href="#catalog" class="nav-link" onclick="filterProducts('New'); toggleMobileMenu()">New</a>
+        <a href="#catalog" class="nav-link sale-link" onclick="filterProducts('Sale'); toggleMobileMenu()">Sale</a>
+        <button type="button" class="btn-lime-pill" onclick="openCustomOrderModal('Team Uniforms'); toggleMobileMenu()">Custom order</button>
+        <div class="mobile-nav-teams">
+          <span class="sub-label">For teams and companies</span>
+          <a href="#teams" class="nav-link" onclick="openCustomOrderModal('Team Uniforms'); toggleMobileMenu()">Team Uniforms</a>
+          <a href="#teams" class="nav-link" onclick="openCustomOrderModal('Bulk Order'); toggleMobileMenu()">Bulk Order</a>
+          <a href="#teams" class="nav-link" onclick="openCustomOrderModal('Corporate Order'); toggleMobileMenu()">Corporate Order</a>
+          <a href="#teams" class="nav-link" onclick="openCustomOrderModal('International'); toggleMobileMenu()">International</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Second Tier Sub-Header -->
+    <div class="header-sub">
+      <div class="container header-sub-inner">
+        <span class="sub-label">For teams and companies</span>
+        <a href="#teams" class="sub-link" onclick="openCustomOrderModal('Team Uniforms')">Team Uniforms</a>
+        <a href="#teams" class="sub-link" onclick="openCustomOrderModal('Bulk Order')">Bulk Order</a>
+        <a href="#teams" class="sub-link" onclick="openCustomOrderModal('Corporate Order')">Corporate Order</a>
+        <a href="#teams" class="sub-link" onclick="openCustomOrderModal('International')">International</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== 2. HERO SECTION ======================== -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <p class="hero-eyebrow">MHS Sports Wear Bangladesh Representative Network</p>
+      <h1 class="hero-title">MHS SPORTS</h1>
+      <h2 class="hero-subtitle-main">Bangladesh Representative Network</h2>
+
+      <div class="hero-lines">
+        <p class="hero-line-en">Find your nearest MHS Sports Wear representative.</p>
+        <p class="hero-line-bn-gray bn">আপনার এলাকার এমএইচএস স্পোর্টস ওয়্যার প্রতিনিধিকে খুঁজে নিন।</p>
+        <p class="hero-line-bn-lime bn">বাংলাদেশের প্রতিটি অঞ্চলে এমএইচএস স্পোর্টস ওয়্যারের প্রতিনিধি</p>
+      </div>
+
+      <button type="button" class="hero-apply-link" onclick="openRepModal()">
+        Want to represent MHS SPORTS in your area? Apply here
+      </button>
+
+      <div class="hero-search-row">
+        <div class="hero-search-box">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="heroRepSearch" placeholder="Search Division, District, Upazila or Representative" aria-label="Search Representative" />
+        </div>
+        <button type="button" class="hero-find-btn" onclick="triggerHeroRepSearch()">Find Representative</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 3. 4-CARD DARK STATS BAR ======================== -->
+  <section class="stats-section" aria-label="Network Coverage Statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">8</div>
+          <div class="stat-label-en">Divisions Covered</div>
+          <div class="stat-label-bn bn">বিভাগ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">64</div>
+          <div class="stat-label-en">Districts Active</div>
+          <div class="stat-label-bn bn">জেলা</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">492</div>
+          <div class="stat-label-en">Upazilas Reached</div>
+          <div class="stat-label-bn bn">উপজেলা</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label-en">Production &amp; Hub Centers</div>
+          <div class="stat-label-bn bn">হাব সেন্টার</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 4. BANGLADESH REPRESENTATIVE DIRECTORY ======================== -->
+  <section id="representatives" class="section-light">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-dark">Nationwide Dealer &amp; Agent Network</div>
+          <h2 class="section-title">Representative Directory</h2>
+        </div>
+        <button type="button" class="btn-lime-pill" onclick="openRepModal()">+ Apply as Representative</button>
+      </div>
+
+      <!-- Division Filter Pills -->
+      <div class="filter-pills" id="divisionPills"></div>
+
+      <!-- Representative Cards Grid -->
+      <div class="rep-grid" id="repGrid"></div>
+
+      <!-- Empty Fallback -->
+      <div class="empty-box" id="repEmptyBox">
+        <h3 style="font-family:var(--font-display); font-size:26px; font-weight:800; margin-bottom:6px;">NO REPRESENTATIVE FOUND IN THIS AREA</h3>
+        <p class="empty-text">Want to launch MHS SPORTS in your district or upazila?</p>
+        <button type="button" class="btn-lime-pill" onclick="openRepModal()">Apply for This Area</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 5. MHS SPORTS SHOP & TEAMWEAR CATALOG ======================== -->
+  <section id="catalog" class="section-white">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-dark">Factory Direct Apparel</div>
+          <h2 class="section-title">MHS SPORTS Shop &amp; Teamwear</h2>
+        </div>
+        <p class="section-desc">Pro-grade digital sublimation jerseys, tracksuits, and athletic wear with Retail &amp; Bulk BDT pricing.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-pills" id="productTabs"></div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid"></div>
+
+      <!-- Empty Product Fallback -->
+      <div class="empty-box" id="productEmptyBox">
+        <h3 style="font-family:var(--font-display); font-size:24px; font-weight:800; margin-bottom:8px;">NO MATCHING PRODUCTS</h3>
+        <button type="button" class="btn-lime-pill" onclick="resetProductFilters()">Show All Products</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 6. FOR TEAMS & COMPANIES ======================== -->
+  <section id="teams" class="section-dark">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-lime">B2B, Clubs &amp; Export</div>
+          <h2 class="section-title">For Teams &amp; Companies</h2>
+        </div>
+        <p class="teams-intro">Direct factory manufacturing from Signboard, Narayanganj with Fast Digital Sublimation and Steadfast Courier nationwide delivery.</p>
+      </div>
+
+      <div class="teams-grid">
+        <div class="team-card">
+          <div>
+            <div class="team-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+            </div>
+            <h3>Team Uniforms</h3>
+            <p>Custom sublimated Football, Cricket, Badminton &amp; Esports kits with player names &amp; squad numbers.</p>
+            <ul class="team-perks">
+              <li>MOQ: 10 Pieces</li>
+              <li>Custom Sizing (S–3XL)</li>
+              <li>Fast Digital Sublimation</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-lime-pill" onclick="openCustomOrderModal('Team Uniforms')">Order Team Kits</button>
+        </div>
+
+        <div class="team-card">
+          <div>
+            <div class="team-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3>Bulk Order</h3>
+            <p>Direct wholesale rates for sports shops, academies, universities, and district representatives.</p>
+            <ul class="team-perks">
+              <li>MOQ: 50+ Pieces</li>
+              <li>Lowest Factory Pricing</li>
+              <li>Steadfast Courier Nationwide</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-lime-pill" onclick="openCustomOrderModal('Bulk Order')">Get Bulk Quote</button>
+        </div>
+
+        <div class="team-card">
+          <div>
+            <div class="team-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h3>Corporate Order</h3>
+            <p>Branded polo shirts, marathon tees, and corporate tournament kits with crisp logo printing.</p>
+            <ul class="team-perks">
+              <li>Brand Color Matching</li>
+              <li>Premium Jacquard &amp; Mesh</li>
+              <li>Express 5–7 Day Dispatch</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-lime-pill" onclick="openCustomOrderModal('Corporate Order')">Request Corporate</button>
+        </div>
+
+        <div class="team-card">
+          <div>
+            <div class="team-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>International</h3>
+            <p>Export-grade custom athletic apparel shipped worldwide for overseas clubs and diaspora leagues.</p>
+            <ul class="team-perks">
+              <li>Export Quality QC</li>
+              <li>Custom Private Labeling</li>
+              <li>DHL / Air Cargo Support</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-lime-pill" onclick="openCustomOrderModal('International')">Export Inquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 8. DARK FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+              <path d="M24 3L8 34H15L27 11L24 3Z" fill="#ffffff" />
+              <path d="M29 13L18 34H24L32 19L29 13Z" fill="#ffffff" />
+              <path d="M33 23L27 34H33L36 28L33 23Z" fill="#c8ff29" />
+            </svg>
+            <span style="font-family:var(--font-display); font-weight:800; font-style:italic; font-size:24px; color:#fff;">MHS SPORTS</span>
+          </div>
+          <p class="footer-about">
+            MHS Sports Wear — Bangladesh's trusted digital sublimation sportswear manufacturer &amp; nationwide representative network. Led by Mehedi Hasan (Mehedi H Sharif).
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog" onclick="filterProducts('Men')">Men's Apparel</a></li>
+            <li><a href="#catalog" onclick="filterProducts('Women')">Women's Apparel</a></li>
+            <li><a href="#catalog" onclick="filterProducts('Kids')">Kids Academy</a></li>
+            <li><a href="#catalog" onclick="filterProducts('Teamwear')">Teamwear Kits</a></li>
+            <li><a href="#catalog" onclick="filterProducts('Sale')" style="color:var(--lime);">Sale Items</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Network</h4>
+          <ul class="footer-links">
+            <li><a href="#representatives">Find Representative</a></li>
+            <li><a href="javascript:void(0)" onclick="openRepModal()">Become a Representative</a></li>
+            <li><a href="#teams">Bulk &amp; Corporate</a></li>
+            <li><a href="javascript:void(0)" onclick="openCustomOrderModal('Team Uniforms')">Custom Order</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Headquarters</h4>
+          <ul class="footer-links">
+            <li>Signboard, Siddhirganj, Narayanganj, Bangladesh</li>
+            <li>Phone / WhatsApp: <a href="tel:+8801720838747" style="color:#fff; font-weight:600;">01720-838747</a></li>
+            <li>Delivery: Steadfast Courier (64 Districts)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 MHS Sports Wear (MHS SPORTS). All rights reserved.</span>
+        <span>Signboard, Narayanganj &bull; Bangladesh Representative Network</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== FLOATING WHATSAPP BUTTON ======================== -->
+  <a href="https://wa.me/8801720838747" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </a>
+
+  <!-- ======================== CUSTOM ORDER MODAL ======================== -->
+  <div id="customOrderOverlay" class="overlay" onclick="closeOnBackdrop(event, 'customOrderOverlay')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Custom Order &amp; Quote</h3>
+        <button type="button" class="close-btn" onclick="closeModal('customOrderOverlay')">&times;</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="coType">Order Type</label>
+          <select id="coType" class="form-control" onchange="updateCustomQuote()">
+            <option value="Team Uniforms">Team Uniforms</option>
+            <option value="Bulk Order">Bulk Order</option>
+            <option value="Corporate Order">Corporate Order</option>
+            <option value="International">International</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="coSport">Sport / Category</label>
+          <select id="coSport" class="form-control" onchange="updateCustomQuote()">
+            <option value="Football">Football</option>
+            <option value="Cricket">Cricket</option>
+            <option value="Badminton">Badminton</option>
+            <option value="Esports">Esports</option>
+            <option value="Corporate Polo">Corporate Polo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="coQty">Quantity (Pieces)</label>
+          <input type="number" id="coQty" class="form-control" min="1" max="5000" value="15" oninput="updateCustomQuote()" />
+        </div>
+        <div class="form-group">
+          <label for="coFabric">Fabric</label>
+          <select id="coFabric" class="form-control" onchange="updateCustomQuote()">
+            <option value="PP Mesh">PP Mesh (Standard)</option>
+            <option value="Honeycomb">Honeycomb (+৳20/pc)</option>
+            <option value="Jacquard">Jacquard (+৳40/pc)</option>
+            <option value="Dry-Fit">Pro Dry-Fit (+৳30/pc)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="coNotes">Team Name, Colors &amp; Size Notes</label>
+        <textarea id="coNotes" rows="3" class="form-control" placeholder="e.g., Team Name: Narayanganj FC, Black &amp; Lime, Sizes: 5M, 7L, 3XL..."></textarea>
+      </div>
+
+      <div class="estimate-box">
+        <div>
+          <div class="estimate-label">Estimated Total</div>
+          <div id="coUnitText" class="estimate-unit">৳360 / pc</div>
+        </div>
+        <div id="coTotalText" class="estimate-total">৳5,400</div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-lime-pill" style="padding:12px;" onclick="sendCustomOrderWhatsApp()">Send on WhatsApp</button>
+        <button type="button" class="btn-call" style="padding:12px; border-radius:999px;" onclick="copyCustomOrderSummary()">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== REPRESENTATIVE APPLICATION MODAL ======================== -->
+  <div id="repModalOverlay" class="overlay" onclick="closeOnBackdrop(event, 'repModalOverlay')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Apply as Representative</h3>
+        <button type="button" class="close-btn" onclick="closeModal('repModalOverlay')">&times;</button>
+      </div>
+      <form id="repApplyForm" onsubmit="submitRepApplication(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="repName">Full Name</label>
+            <input type="text" id="repName" class="form-control" required placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="repPhone">Phone / WhatsApp</label>
+            <input type="tel" id="repPhone" class="form-control" required placeholder="01XXX-XXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="repDivision">Division</label>
+            <select id="repDivision" class="form-control" required>
+              <option value="Dhaka">Dhaka</option>
+              <option value="Chattogram">Chattogram</option>
+              <option value="Rajshahi">Rajshahi</option>
+              <option value="Khulna">Khulna</option>
+              <option value="Sylhet">Sylhet</option>
+              <option value="Rangpur">Rangpur</option>
+              <option value="Barishal">Barishal</option>
+              <option value="Mymensingh">Mymensingh</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="repDistrict">District</label>
+            <input type="text" id="repDistrict" class="form-control" required placeholder="e.g., Narayanganj" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="repUpazila">Upazila / Area</label>
+          <input type="text" id="repUpazila" class="form-control" required placeholder="e.g., Siddhirganj / Signboard" />
+        </div>
+        <div class="form-group">
+          <label for="repDetails">Shop / Experience Details</label>
+          <textarea id="repDetails" rows="3" class="form-control" placeholder="Tell us about your sports shop, club network, or sales experience..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-lime-pill" style="padding:12px;">Submit via WhatsApp</button>
+          <button type="button" class="btn-call" style="padding:12px; border-radius:999px;" onclick="instantRepSubmit()">Quick Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================== QUICK VIEW MODAL ======================== -->
+  <div id="quickViewOverlay" class="overlay" onclick="closeOnBackdrop(event, 'quickViewOverlay')">
+    <div class="modal" id="quickViewBody"></div>
+  </div>
+
+  <!-- ======================== CART & WISHLIST DRAWERS ======================== -->
+  <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawers()"></div>
+
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3 class="modal-title" style="font-size:24px;">Shopping Bag</h3>
+      <button type="button" class="close-btn" onclick="closeDrawers()">&times;</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <span class="cart-subtotal-label">Subtotal</span>
+        <span id="cartSubtotal" style="font-family:var(--font-display); font-weight:800; font-size:28px;">৳0</span>
+      </div>
+      <button type="button" id="cartCheckoutBtn" class="btn-lime-pill" style="width:100%; padding:13px;" onclick="checkoutCartWhatsApp()">Checkout via WhatsApp</button>
+    </div>
+  </aside>
+
+  <aside id="wishlistDrawer" class="drawer" aria-label="Wishlist">
+    <div class="drawer-head">
+      <h3 class="modal-title" style="font-size:24px;">Saved Wishlist</h3>
+      <button type="button" class="close-btn" onclick="closeDrawers()">&times;</button>
+    </div>
+    <div id="wishlistItems" class="drawer-body"></div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- ======================== JAVASCRIPT APPLICATION ======================== -->
+  <script>
+    const WA_NUMBER = "8801720838747";
+
+    // 1. Bangladesh Representatives Data
+    const divisions = ["All Divisions", "Dhaka", "Chattogram", "Rajshahi", "Khulna", "Sylhet", "Rangpur", "Barishal", "Mymensingh"];
+    const representatives = [
+      {
+        id: 1, name: "Mehedi Hasan (Mehedi H Sharif)", role: "HQ / Lead Representative & Founder",
+        division: "Dhaka", district: "Narayanganj", upazila: "Signboard, Siddhirganj",
+        phone: "01720-838747", wa: "8801720838747", hq: true
+      },
+      {
+        id: 2, name: "Tanvir Ahmed", role: "Authorized District Representative",
+        division: "Dhaka", district: "Dhaka", upazila: "Mirpur & Uttara",
+        phone: "01711-442810", wa: "8801720838747", hq: false
+      },
+      {
+        id: 3, name: "Rakibul Islam", role: "Authorized Hub Representative",
+        division: "Dhaka", district: "Gazipur", upazila: "Tongi & Gazipur Sadar",
+        phone: "01819-550312", wa: "8801720838747", hq: false
+      },
+      {
+        id: 4, name: "Faisal Chowdhury", role: "Divisional Representative",
+        division: "Chattogram", district: "Chattogram", upazila: "Agrabad & GEC Circle",
+        phone: "01812-774190", wa: "8801720838747", hq: false
+      },
+      {
+        id: 5, name: "Sajjad Hossain", role: "Authorized District Representative",
+        division: "Chattogram", district: "Cumilla", upazila: "Kandirpar & Sadar",
+        phone: "01715-663209", wa: "8801720838747", hq: false
+      },
+      {
+        id: 6, name: "Nayeemur Rahman", role: "Divisional Representative",
+        division: "Sylhet", district: "Sylhet", upazila: "Zindabazar & Ambarkhana",
+        phone: "01718-992145", wa: "8801720838747", hq: false
+      },
+      {
+        id: 7, name: "Ashraful Alam", role: "Divisional Representative",
+        division: "Rajshahi", district: "Rajshahi", upazila: "Shaheb Bazar & Boalia",
+        phone: "01722-310944", wa: "8801720838747", hq: false
+      },
+      {
+        id: 8, name: "Mahmudul Hasan", role: "Divisional Representative",
+        division: "Khulna", district: "Khulna", upazila: "Shib Bari & Sonadanga",
+        phone: "01914-882311", wa: "8801720838747", hq: false
+      },
+      {
+        id: 9, name: "Sohel Rana", role: "Divisional Representative",
+        division: "Rangpur", district: "Rangpur", upazila: "Jahaj Company More",
+        phone: "01733-451208", wa: "8801720838747", hq: false
+      },
+      {
+        id: 10, name: "Kamrul Hasan", role: "Divisional Representative",
+        division: "Mymensingh", district: "Mymensingh", upazila: "Ganginar Par & Sadar",
+        phone: "01740-619022", wa: "8801720838747", hq: false
+      }
+    ];
+
+    // 2. MHS SPORTS Product Catalog
+    const productCategories = ["All", "Men", "Women", "Kids", "Teamwear", "New", "Sale"];
+    const products = [
+      { id: 1, name: "Sublimation Football Kit", cats: ["Men", "Teamwear", "New"], retail: 450, bulk: 310, badge: "NEW", primary: "#0a0a0a", accent: "#c8ff29", shape: "jersey" },
+      { id: 2, name: "Pro Cricket Full-Sleeve Jersey", cats: ["Men", "Teamwear"], retail: 520, bulk: 370, badge: "", primary: "#064e3b", accent: "#c8ff29", shape: "full" },
+      { id: 3, name: "Badminton Dry-Fit Polo", cats: ["Men", "Women", "Sale"], retail: 390, bulk: 270, badge: "SALE", primary: "#18181b", accent: "#38bdf8", shape: "polo" },
+      { id: 4, name: "Corporate Sports Tee", cats: ["Men", "Women", "Teamwear"], retail: 360, bulk: 245, badge: "", primary: "#1e3a8a", accent: "#c8ff29", shape: "jersey" },
+      { id: 5, name: "Women's Gym Compression Set", cats: ["Women", "New"], retail: 780, bulk: 560, badge: "NEW", primary: "#111111", accent: "#f43f5e", shape: "jersey" },
+      { id: 6, name: "Kids Academy Match Kit", cats: ["Kids", "Teamwear", "Sale"], retail: 340, bulk: 230, badge: "SALE", primary: "#0a0a0a", accent: "#facc15", shape: "jersey" },
+      { id: 7, name: "All-Season Pro Tracksuit", cats: ["Men", "Women", "Teamwear"], retail: 1350, bulk: 1020, badge: "", primary: "#0e0e0e", accent: "#c8ff29", shape: "jacket" },
+      { id: 8, name: "Pro Esports Clan Jersey", cats: ["Men", "Teamwear", "New"], retail: 490, bulk: 340, badge: "NEW", primary: "#1e1b4b", accent: "#c8ff29", shape: "jersey" }
+    ];
+
+    // State
+    let activeDivision = "All Divisions";
+    let repSearchQuery = "";
+    let activeProductCat = "All";
+    let productSearchQuery = "";
+    let cart = [];
+    let wishlist = [];
+
+    // 3. Inline SVG Jersey Generator
+    function getApparelSVG(shape, primary, accent, size = 148) {
+      if (shape === "full") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 140 130">
+          <path d="M40,18 L56,12 C62,22 78,22 84,12 L100,18 L134,82 L120,90 L98,48 L98,116 L42,116 L42,48 L20,90 L6,82 Z" fill="${primary}" stroke="#1f1f1f" stroke-width="2"/>
+          <polygon points="42,68 98,44 98,55 42,79" fill="${accent}"/>
+          <text x="70" y="102" text-anchor="middle" fill="${accent}" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="800" font-style="italic">MHS</text>
+        </svg>`;
+      }
+      if (shape === "polo") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 120 120">
+          <path d="M32,20 L48,14 L60,26 L72,14 L88,20 L110,42 L97,56 L85,46 L85,108 L35,108 L35,46 L23,56 L10,42 Z" fill="${primary}" stroke="#1f1f1f" stroke-width="2"/>
+          <line x1="60" y1="26" x2="60" y2="52" stroke="${accent}" stroke-width="3.5"/>
+          <text x="72" y="54" text-anchor="middle" fill="${accent}" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="800" font-style="italic">MHS</text>
+        </svg>`;
+      }
+      if (shape === "jacket") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 120 120">
+          <path d="M30,22 L46,16 C52,10 68,10 74,16 L90,22 L110,72 L94,78 L84,48 L84,108 L36,108 L36,48 L26,78 L10,72 Z" fill="${primary}" stroke="#1f1f1f" stroke-width="2"/>
+          <line x1="60" y1="18" x2="60" y2="108" stroke="${accent}" stroke-width="3"/>
+          <text x="46" y="54" text-anchor="middle" fill="${accent}" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="800" font-style="italic">MHS</text>
+        </svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120">
+        <path d="M32,18 L48,12 C53,22 67,22 72,12 L88,18 L110,40 L97,55 L85,45 L85,108 L35,108 L35,45 L23,55 L10,40 Z" fill="${primary}" stroke="#1f1f1f" stroke-width="2"/>
+        <polygon points="35,66 85,38 85,50 35,78" fill="${accent}"/>
+        <text x="60" y="96" text-anchor="middle" fill="${accent}" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="800" font-style="italic">MHS</text>
+      </svg>`;
+    }
+
+    // 4. Render Representatives & Division Pills
+    function renderDivisionPills() {
+      document.getElementById("divisionPills").innerHTML = divisions.map(div => `
+        <button type="button" class="filter-pill ${activeDivision === div ? 'active' : ''}" onclick="setDivision('${div}')">${div}</button>
+      `).join("");
+    }
+
+    function setDivision(div) {
+      activeDivision = div;
+      renderDivisionPills();
+      renderRepresentatives();
+    }
+
+    function renderRepresentatives() {
+      const q = repSearchQuery.trim().toLowerCase();
+      const list = representatives.filter(r => {
+        const matchDiv = activeDivision === "All Divisions" || r.division === activeDivision;
+        const matchQ = !q || `${r.name} ${r.division} ${r.district} ${r.upazila} ${r.role}`.toLowerCase().includes(q);
+        return matchDiv && matchQ;
+      });
+
+      const grid = document.getElementById("repGrid");
+      const empty = document.getElementById("repEmptyBox");
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+
+      empty.classList.remove("show");
+      grid.innerHTML = list.map(r => `
+        <article class="rep-card ${r.hq ? 'hq-card' : ''}">
+          <div>
+            <div class="rep-top">
+              <span class="rep-badge ${r.hq ? 'hq' : 'div'}">${r.hq ? '✓ Verified HQ' : r.division + ' Division'}</span>
+            </div>
+            <h3 class="rep-name">${r.name}</h3>
+            <p class="rep-role">${r.role}</p>
+            <div class="rep-meta" style="margin-top:14px;">
+              <div class="rep-meta-row"><strong>Area:</strong> <span>${r.upazila}, ${r.district}</span></div>
+              <div class="rep-meta-row"><strong>Division:</strong> <span>${r.division}</span></div>
+              <div class="rep-meta-row"><strong>Phone:</strong> <span>${r.phone}</span></div>
+            </div>
+          </div>
+          <div class="rep-actions">
+            <a href="tel:+88${r.phone.replace(/-/g, '')}" class="btn-call">Call Now</a>
+            <a href="https://wa.me/${r.wa}?text=${encodeURIComponent('Assalamu Alaikum, I found your contact on MHS SPORTS Bangladesh Representative Network (' + r.district + ').')}" target="_blank" rel="noopener" class="btn-wa">WhatsApp</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function triggerHeroRepSearch() {
+      repSearchQuery = document.getElementById("heroRepSearch").value;
+      activeDivision = "All Divisions";
+      renderDivisionPills();
+      renderRepresentatives();
+      document.getElementById("representatives").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("heroRepSearch").addEventListener("input", (e) => {
+      repSearchQuery = e.target.value;
+      renderRepresentatives();
+    });
+
+    document.getElementById("heroRepSearch").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") triggerHeroRepSearch();
+    });
+
+    // 5. Render Products & Tabs
+    function renderProductTabs() {
+      document.getElementById("productTabs").innerHTML = productCategories.map(cat => `
+        <button type="button" class="filter-pill ${activeProductCat === cat ? 'active' : ''}" onclick="filterProducts('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function filterProducts(cat) {
+      activeProductCat = cat;
+      renderProductTabs();
+      renderProducts();
+    }
+
+    function resetProductFilters() {
+      activeProductCat = "All";
+      productSearchQuery = "";
+      document.getElementById("navSearchInput").value = "";
+      document.getElementById("mobileSearchInput").value = "";
+      renderProductTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = productSearchQuery.trim().toLowerCase();
+      const list = products.filter(p => {
+        const matchCat = activeProductCat === "All" || p.cats.includes(activeProductCat);
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.cats.join(" ").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("productEmptyBox");
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+
+      empty.classList.remove("show");
+      grid.innerHTML = list.map(p => {
+        const wished = wishlist.includes(p.id);
+        return `
+          <article class="product-card">
+            <div class="product-visual">
+              ${p.badge ? `<span class="product-tag tag-lime">${p.badge}</span>` : `<span class="product-tag tag-dark">${p.cats[0]}</span>`}
+              <div class="product-actions-float">
+                <button type="button" class="float-circle-btn ${wished ? 'wish-active' : ''}" onclick="toggleWishlist(${p.id})" aria-label="Toggle Wishlist">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button type="button" class="float-circle-btn" onclick="openQuickView(${p.id})" aria-label="Quick View">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              ${getApparelSVG(p.shape, p.primary, p.accent, 146)}
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-cat">${p.cats.join(" • ")}</div>
+                <h3 class="product-title">${p.name}</h3>
+              </div>
+              <div>
+                <div class="price-row">
+                  <span class="price-retail">৳${p.retail}</span>
+                  <span class="price-bulk">Bulk (12+): <strong>৳${p.bulk}</strong></span>
+                </div>
+                <button type="button" class="btn-add-cart" style="margin-top:12px;" onclick="addToCart(${p.id}, 'L')">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Navbar search bindings
+    ["navSearchInput", "mobileSearchInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        productSearchQuery = e.target.value;
+        renderProducts();
+        if (productSearchQuery.length === 1) {
+          document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    // 6. Cart & Wishlist Logic
+    function addToCart(productId, size = "L") {
+      const p = products.find(i => i.id === productId);
+      if (!p) return;
+      const key = `${productId}-${size}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...p, size, key, qty: 1 });
+      updateCartUI();
+      showToast(`Added ${p.name} (${size}) to bag`);
+    }
+
+    function updateCartQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.retail * i.qty, 0);
+      document.getElementById("cartBadge").textContent = count;
+      document.getElementById("cartSubtotal").textContent = `৳${subtotal.toLocaleString()}`;
+      document.getElementById("cartCheckoutBtn").disabled = cart.length === 0;
+
+      const wrap = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        wrap.innerHTML = `<p class="drawer-empty">Your shopping bag is empty.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div style="width:56px; height:56px; background:#f6f7f9; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            ${getApparelSVG(item.shape, item.primary, item.accent, 46)}
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div class="cart-item-name truncate">${item.name}</div>
+            <div class="cart-item-meta">Size ${item.size} &bull; ৳${item.retail}</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+              <button type="button" class="qty-btn" onclick="updateCartQty('${item.key}', -1)">-</button>
+              <span class="cart-item-qty">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="updateCartQty('${item.key}', 1)">+</button>
+            </div>
+          </div>
+          <button type="button" onclick="updateCartQty('${item.key}', -999)" class="remove-btn" aria-label="Remove ${item.name}">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    function checkoutCartWhatsApp() {
+      if (cart.length === 0) return;
+      const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} (Size ${i.size}) x${i.qty} = ৳${i.retail * i.qty}`);
+      const sub = cart.reduce((s, i) => s + i.retail * i.qty, 0);
+      const msg = `Assalamu Alaikum MHS SPORTS,\nOrder Details:\n${lines.join("\n")}\n\nSubtotal: ৳${sub.toLocaleString()}\nPlease confirm availability & Steadfast Courier delivery.`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function toggleWishlist(productId) {
+      if (wishlist.includes(productId)) {
+        wishlist = wishlist.filter(id => id !== productId);
+        showToast("Removed from wishlist");
+      } else {
+        wishlist.push(productId);
+        showToast("Saved to wishlist");
+      }
+      updateWishlistUI();
+      renderProducts();
+    }
+
+    function updateWishlistUI() {
+      document.getElementById("wishlistBadge").textContent = wishlist.length;
+      const wrap = document.getElementById("wishlistItems");
+      if (wishlist.length === 0) {
+        wrap.innerHTML = `<p class="drawer-empty">No saved items yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = wishlist.map(id => {
+        const p = products.find(i => i.id === id);
+        return `
+          <div class="cart-item">
+            <div style="width:54px; height:54px; background:#f6f7f9; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+              ${getApparelSVG(p.shape, p.primary, p.accent, 44)}
+            </div>
+            <div style="flex:1;">
+              <div class="cart-item-name">${p.name}</div>
+              <div class="cart-item-price">৳${p.retail}</div>
+              <button type="button" class="btn-lime-pill btn-move" onclick="addToCart(${p.id}, 'L')">Move to Bag</button>
+            </div>
+            <button type="button" onclick="toggleWishlist(${p.id})" class="remove-btn" aria-label="Remove ${p.name}">&times;</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 7. Quick View Modal
+    let qvSelectedSize = "L";
+    function openQuickView(productId) {
+      const p = products.find(i => i.id === productId);
+      if (!p) return;
+      qvSelectedSize = "L";
+      const sizes = ["S", "M", "L", "XL", "XXL"];
+      document.getElementById("quickViewBody").innerHTML = `
+        <div class="modal-header">
+          <h3 class="modal-title">${p.name}</h3>
+          <button type="button" class="close-btn" onclick="closeModal('quickViewOverlay')">&times;</button>
+        </div>
+        <div style="background:#f6f7f9; border-radius:14px; padding:24px; display:flex; justify-content:center; margin-bottom:16px;">
+          ${getApparelSVG(p.shape, p.primary, p.accent, 170)}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:var(--font-display); font-weight:800; font-size:30px;">৳${p.retail}</span>
+          <span class="qv-bulk">Bulk (12+): <strong>৳${p.bulk} / pc</strong></span>
+        </div>
+        <div class="qv-size-label">Select Size</div>
+        <div class="size-row">
+          ${sizes.map(s => `<button type="button" class="size-btn ${s === 'L' ? 'active' : ''}" onclick="selectQvSize(this, '${s}')">${s}</button>`).join("")}
+        </div>
+        <button type="button" class="btn-lime-pill" style="width:100%; padding:13px;" onclick="addToCart(${p.id}, qvSelectedSize); closeModal('quickViewOverlay')">Add to Bag</button>
+      `;
+      document.getElementById("quickViewOverlay").classList.add("open");
+    }
+
+    function selectQvSize(btn, size) {
+      qvSelectedSize = size;
+      document.querySelectorAll("#quickViewBody .size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    // 8. Custom Order Calculator & WhatsApp
+    function openCustomOrderModal(type = "Team Uniforms") {
+      document.getElementById("coType").value = type;
+      updateCustomQuote();
+      document.getElementById("customOrderOverlay").classList.add("open");
+    }
+
+    function updateCustomQuote() {
+      const qty = Math.max(1, parseInt(document.getElementById("coQty").value, 10) || 1);
+      const fabric = document.getElementById("coFabric").value;
+      let base = qty >= 50 ? 290 : qty >= 10 ? 360 : 450;
+      const extra = fabric === "Jacquard" ? 40 : fabric === "Dry-Fit" ? 30 : fabric === "Honeycomb" ? 20 : 0;
+      const unit = base + extra;
+      document.getElementById("coUnitText").textContent = `৳${unit} / pc (${qty} pcs)`;
+      document.getElementById("coTotalText").textContent = `৳${(unit * qty).toLocaleString()}`;
+    }
+
+    function getCustomOrderText() {
+      const type = document.getElementById("coType").value;
+      const sport = document.getElementById("coSport").value;
+      const qty = document.getElementById("coQty").value;
+      const fabric = document.getElementById("coFabric").value;
+      const notes = document.getElementById("coNotes").value || "N/A";
+      const total = document.getElementById("coTotalText").textContent;
+      return `MHS SPORTS CUSTOM ORDER\nType: ${type}\nSport: ${sport}\nQuantity: ${qty} pcs\nFabric: ${fabric}\nEstimated Total: ${total}\nNotes: ${notes}`;
+    }
+
+    function sendCustomOrderWhatsApp() {
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(getCustomOrderText())}`, "_blank", "noopener");
+    }
+
+    function copyCustomOrderSummary() {
+      const ta = document.createElement("textarea");
+      ta.value = getCustomOrderText();
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Custom order summary copied!");
+      } catch {
+        showToast("Copy failed—use WhatsApp button.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 9. Representative Application Modal
+    function openRepModal() {
+      document.getElementById("repModalOverlay").classList.add("open");
+    }
+
+    function submitRepApplication(e) {
+      e.preventDefault();
+      const msg = `MHS SPORTS REPRESENTATIVE APPLICATION\nName: ${document.getElementById("repName").value}\nPhone: ${document.getElementById("repPhone").value}\nDivision: ${document.getElementById("repDivision").value}\nDistrict: ${document.getElementById("repDistrict").value}\nUpazila: ${document.getElementById("repUpazila").value}\nDetails: ${document.getElementById("repDetails").value || "N/A"}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      closeModal("repModalOverlay");
+      showToast("Opening WhatsApp to submit application!");
+    }
+
+    function instantRepSubmit() {
+      const name = document.getElementById("repName").value.trim();
+      const phone = document.getElementById("repPhone").value.trim();
+      if (!name || !phone) {
+        showToast("Please enter your Name and Phone number.");
+        return;
+      }
+      closeModal("repModalOverlay");
+      document.getElementById("repApplyForm").reset();
+      showToast("Application received! MHS HQ will contact you soon.");
+    }
+
+    // 10. Drawer, Modal & Utility Helpers
+    function openCartDrawer() {
+      closeMobileMenu();
+      closeDrawers();
+      document.getElementById("drawerOverlay").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function openWishlistDrawer() {
+      closeMobileMenu();
+      closeDrawers();
+      document.getElementById("drawerOverlay").classList.add("open");
+      document.getElementById("wishlistDrawer").classList.add("open");
+    }
+
+    function closeDrawers() {
+      document.getElementById("drawerOverlay").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("wishlistDrawer").classList.remove("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function toggleMobileMenu() {
+      const open = document.getElementById("mobileNavDrawer").classList.toggle("open");
+      document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", open);
+    }
+
+    function closeMobileMenu() {
+      if (document.getElementById("mobileNavDrawer").classList.contains("open")) toggleMobileMenu();
+    }
+
+    // Close the menu on Escape, on a tap outside the header, and once a search is submitted
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !document.getElementById("mobileNavDrawer").classList.contains("open")) return;
+      closeMobileMenu();
+      document.getElementById("mobileMenuBtn").focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".site-header")) closeMobileMenu();
+    });
+    document.getElementById("mobileSearchInput").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.target.blur();
+      closeMobileMenu();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function closeDropdown() {
+      document.getElementById("teamwearDropdown").classList.remove("open");
+    }
+
+    function showToast(text) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = text;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    // Initialize App
+    renderDivisionPills();
+    renderRepresentatives();
+    renderProductTabs();
+    renderProducts();
+    updateCartUI();
+    updateWishlistUI();
+    updateCustomQuote();
+  </script>
+</body>
+</html>
